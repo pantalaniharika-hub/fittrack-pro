@@ -73,7 +73,9 @@ router.post('/register', async (req, res) => {
       fitnessGoals: fitnessGoals || 'General Fitness',
       password: hashedPassword,
       timingSlot: timingSlot || 'Morning: 06:00 AM - 08:00 AM',
-      photoUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200',
+      photoUrl: gender === 'female'
+        ? 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200'
+        : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200',
       status: 'active'
     });
 

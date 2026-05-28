@@ -122,7 +122,9 @@ router.post('/', protect, authorize('admin'), async (req, res) => {
       bmi: calculatedBmi,
       fitnessGoals,
       emergencyContact: typeof emergencyContact === 'object' ? JSON.stringify(emergencyContact) : emergencyContact,
-      photoUrl: photoUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200', // default avatar
+      photoUrl: photoUrl || (gender === 'female'
+        ? 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200'
+        : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200'),
       password: hashedPassword,
       timingSlot: timingSlot || 'Morning: 06:00 AM - 08:00 AM'
     });
