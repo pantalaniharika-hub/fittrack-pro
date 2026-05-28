@@ -160,6 +160,11 @@ router.put('/:id', protect, async (req, res) => {
     // Restrict trainers from modifying certain plan fields if necessary
     const updates = { ...req.body };
 
+    // Prevent foreign key constraint errors in SQLite for empty optional relations
+    if (updates.trainerId === '') {
+      updates.trainerId = null;
+    }
+
     // Hash password if updating it
     if (updates.password) {
       updates.password = await bcrypt.hash(updates.password, 10);
