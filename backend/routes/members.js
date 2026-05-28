@@ -4,6 +4,7 @@ const { Op } = require('sequelize');
 const { Member, MembershipPlan, Trainer, AuditLog } = require('../models');
 const { protect, authorize } = require('../middleware/auth');
 const { calculateBMI } = require('../services/aiService');
+const bcrypt = require('bcryptjs');
 
 /**
  * @route   GET /api/members
@@ -81,7 +82,7 @@ router.post('/', protect, authorize('admin'), async (req, res) => {
   const { 
     fullName, email, phone, address, gender, joiningDate, 
     expiryDate, membershipPlanId, trainerId, height, weight, 
-    fitnessGoals, emergencyContact, photoUrl 
+    fitnessGoals, emergencyContact, photoUrl, password, timingSlot
   } = req.body;
 
   if (!fullName || !email || !phone || !gender || !joiningDate || !expiryDate || !membershipPlanId) {
@@ -101,6 +102,10 @@ router.post('/', protect, authorize('admin'), async (req, res) => {
       calculatedBmi = calculateBMI(height, weight);
     }
 
+    // Hash the password (default to phone number if empty)
+    const rawPass = password || phone;
+    const hashedPassword = await bcrypt.hash(rawPass, 10);
+
     const member = await Member.create({
       fullName,
       email,
@@ -117,7 +122,9 @@ router.post('/', protect, authorize('admin'), async (req, res) => {
       bmi: calculatedBmi,
       fitnessGoals,
       emergencyContact: typeof emergencyContact === 'object' ? JSON.stringify(emergencyContact) : emergencyContact,
-      photoUrl: photoUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200' // default avatar
+      photoUrl: photoUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200', // default avatar
+      password: hashedPassword,
+      timingSlot: timingSlot || 'Morning: 06:00 AM - 08:00 AM'
     });
 
     await AuditLog.create({
@@ -150,6 +157,11 @@ router.put('/:id', protect, async (req, res) => {
 
     // Restrict trainers from modifying certain plan fields if necessary
     const updates = { ...req.body };
+
+    // Hash password if updating it
+    if (updates.password) {
+      updates.password = await bcrypt.hash(updates.password, 10);
+    }
 
     // Handle emergencyContact object mapping
     if (updates.emergencyContact && typeof updates.emergencyContact === 'object') {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Sparkles, Mail, Lock, Eye, EyeOff, AlertCircle } from 'lucide-react';
 
@@ -128,6 +128,14 @@ export default function Login() {
               )}
             </button>
           </form>
+
+          {/* New Member Registration linkage */}
+          <p className="text-center text-xs text-slate-400 mt-5 font-medium">
+            New Gym Member?{' '}
+            <Link to="/register" className="text-gym-accent hover:underline font-bold">
+              Register & Sign Up Here
+            </Link>
+          </p>
 
           {/* Quick-Login Testing helper */}
           <div className="mt-8 pt-8 border-t border-slate-900 space-y-4">

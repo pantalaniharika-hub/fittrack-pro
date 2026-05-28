@@ -80,7 +80,7 @@ export default function Attendance() {
     fetchAttendanceData();
 
     // Listen to live socket events to keep lists in sync
-    const socket = io('http://localhost:5000');
+    const socket = io('http://localhost:5001');
     
     socket.on('member_checkin', () => {
       fetchAttendanceData(); // Reload stats and list
@@ -108,7 +108,7 @@ export default function Attendance() {
     }
 
     try {
-      const res = await fetch('http://localhost:5000/api/attendance/checkin', {
+      const res = await fetch('http://localhost:5001/api/attendance/checkin', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

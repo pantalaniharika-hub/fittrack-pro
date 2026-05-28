@@ -27,7 +27,7 @@ export default function Navbar() {
     fetchNotifications();
 
     // Listen to real-time events via Socket.io
-    const socket = io('http://localhost:5000');
+    const socket = io('http://localhost:5001');
     
     socket.on('connect', () => {
       console.log('Navbar WebSocket connected.');

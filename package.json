@@ -14,6 +14,7 @@
     "clean-db": "npm run clean-db --prefix backend"
   },
   "dependencies": {
+    "all": "^0.0.0",
     "concurrently": "^8.2.2"
   },
   "author": "Antigravity AI",

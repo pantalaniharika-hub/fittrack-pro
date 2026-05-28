@@ -16,6 +16,8 @@ import Payments from './pages/Payments';
 import Attendance from './pages/Attendance';
 import WorkoutAI from './pages/WorkoutAI';
 import Reports from './pages/Reports';
+import MemberDashboard from './pages/MemberDashboard';
+import Register from './pages/Register';
 
 // 1. Loader screen
 function ScreenLoader() {
@@ -38,6 +40,9 @@ function ProtectedRoute({ children, allowedRoles }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
+    if (user.role === 'member') {
+      return <Navigate to="/member-dashboard" replace />;
+    }
     return <Navigate to="/" replace />;
   }
 
@@ -81,7 +86,18 @@ export default function App() {
       <Router>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           
+          {/* Member Dashboard Portal */}
+          <Route 
+            path="/member-dashboard" 
+            element={
+              <ProtectedRoute allowedRoles={['member']}>
+                <MemberDashboard />
+              </ProtectedRoute>
+            } 
+          />
+
           <Route 
             path="/*" 
             element={

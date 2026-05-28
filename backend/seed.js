@@ -76,6 +76,8 @@ const seedDatabase = async () => {
       return d.toISOString().split('T')[0];
     };
 
+    const hashedMemberPassword = await bcrypt.hash('member123', 10);
+
     const memberData = [
       {
         fullName: 'Kabir Sharma',
@@ -93,7 +95,9 @@ const seedDatabase = async () => {
         weight: 85.5,
         bmi: 26.4,
         fitnessGoals: 'Muscle Gain & Strength Increase',
-        emergencyContact: JSON.stringify({ name: 'Ramesh Sharma', phone: '+91 98888 22222', relation: 'Father' })
+        emergencyContact: JSON.stringify({ name: 'Ramesh Sharma', phone: '+91 98888 22222', relation: 'Father' }),
+        password: hashedMemberPassword,
+        timingSlot: 'Morning: 06:00 AM - 08:00 AM'
       },
       {
         fullName: 'Ananya Roy',
@@ -111,7 +115,9 @@ const seedDatabase = async () => {
         weight: 56,
         bmi: 20.6,
         fitnessGoals: 'Fat Loss & Athletic Mobility',
-        emergencyContact: JSON.stringify({ name: 'Sujata Roy', phone: '+91 98888 44444', relation: 'Mother' })
+        emergencyContact: JSON.stringify({ name: 'Sujata Roy', phone: '+91 98888 44444', relation: 'Mother' }),
+        password: hashedMemberPassword,
+        timingSlot: 'Evening: 05:00 PM - 07:00 PM'
       },
       {
         fullName: 'Rahul Varma',
@@ -129,7 +135,9 @@ const seedDatabase = async () => {
         weight: 79.2,
         bmi: 25.9,
         fitnessGoals: 'Functional Stamina & Flexibility',
-        emergencyContact: JSON.stringify({ name: 'Preeti Varma', phone: '+91 98888 66666', relation: 'Spouse' })
+        emergencyContact: JSON.stringify({ name: 'Preeti Varma', phone: '+91 98888 66666', relation: 'Spouse' }),
+        password: hashedMemberPassword,
+        timingSlot: 'Night: 08:00 PM - 10:00 PM'
       },
       {
         fullName: 'Meera Iyer',
@@ -147,7 +155,9 @@ const seedDatabase = async () => {
         weight: 52.4,
         bmi: 20.5,
         fitnessGoals: 'Cardiovascular Fitness & Health maintenance',
-        emergencyContact: JSON.stringify({ name: 'K. Iyer', phone: '+91 98888 88888', relation: 'Father' })
+        emergencyContact: JSON.stringify({ name: 'K. Iyer', phone: '+91 98888 88888', relation: 'Father' }),
+        password: hashedMemberPassword,
+        timingSlot: 'Morning: 08:00 AM - 10:00 AM'
       },
       {
         fullName: 'Zayn Malik',
@@ -165,7 +175,9 @@ const seedDatabase = async () => {
         weight: 70,
         bmi: 22.1,
         fitnessGoals: 'Bodybuilding & Aesthetics',
-        emergencyContact: JSON.stringify({ name: 'Yasmin Malik', phone: '+91 97777 22222', relation: 'Sister' })
+        emergencyContact: JSON.stringify({ name: 'Yasmin Malik', phone: '+91 97777 22222', relation: 'Sister' }),
+        password: hashedMemberPassword,
+        timingSlot: 'Evening: 05:00 PM - 07:00 PM'
       },
       {
         fullName: 'Neha Kapoor',
@@ -183,7 +195,9 @@ const seedDatabase = async () => {
         weight: 64,
         bmi: 22.7,
         fitnessGoals: 'Muscle Toning & Yoga integration',
-        emergencyContact: JSON.stringify({ name: 'Aman Kapoor', phone: '+91 97777 44444', relation: 'Brother' })
+        emergencyContact: JSON.stringify({ name: 'Aman Kapoor', phone: '+91 97777 44444', relation: 'Brother' }),
+        password: hashedMemberPassword,
+        timingSlot: 'Morning: 06:00 AM - 08:00 AM'
       },
       {
         fullName: 'Rohan Gupta',
@@ -201,7 +215,9 @@ const seedDatabase = async () => {
         weight: 90,
         bmi: 30.4,
         fitnessGoals: 'Weight Loss & Cardiovascular stamina',
-        emergencyContact: JSON.stringify({ name: 'Sanjay Gupta', phone: '+91 97777 66666', relation: 'Father' })
+        emergencyContact: JSON.stringify({ name: 'Sanjay Gupta', phone: '+91 97777 66666', relation: 'Father' }),
+        password: hashedMemberPassword,
+        timingSlot: 'Night: 08:00 PM - 10:00 PM'
       }
     ];
 

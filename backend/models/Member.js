@@ -66,6 +66,15 @@ const Member = sequelize.define('Member', {
   emergencyContact: {
     type: DataTypes.TEXT, // Stored as a JSON string (name, phone, relation)
     allowNull: true
+  },
+  password: {
+    type: DataTypes.STRING,
+    allowNull: true
+  },
+  timingSlot: {
+    type: DataTypes.STRING,
+    allowNull: true,
+    defaultValue: 'Morning: 06:00 AM - 08:00 AM'
   }
 });
 

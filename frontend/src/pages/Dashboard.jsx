@@ -79,7 +79,7 @@ export default function Dashboard() {
     fetchDashboardData();
 
     // Connect to WebSocket server for real-time check-in/out updates
-    const socket = io('http://localhost:5000');
+    const socket = io('http://localhost:5001');
     socket.emit('join_dashboard');
 
     socket.on('member_checkin', (data) => {

@@ -299,4 +299,27 @@ router.get('/stats', protect, async (req, res) => {
   }
 });
 
+/**
+ * @route   GET /api/attendance/my-history
+ * @desc    Get attendance logs for the logged-in member
+ * @access  Private (Member Only)
+ */
+router.get('/my-history', protect, async (req, res) => {
+  if (req.user.role !== 'member') {
+    return res.status(403).json({ success: false, message: 'Access Denied: Only members can access this history.' });
+  }
+
+  try {
+    const logs = await Attendance.findAll({
+      where: { memberId: req.user.id },
+      order: [['checkIn', 'DESC']]
+    });
+
+    return res.json({ success: true, count: logs.length, data: logs });
+  } catch (error) {
+    console.error('Fetch My History Error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to retrieve attendance logs' });
+  }
+});
+
 module.exports = router;
