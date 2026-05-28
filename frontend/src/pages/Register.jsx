@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Sparkles, Mail, Lock, User, Phone, Height, Ruler, Activity, ArrowRight, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { Sparkles, Mail, Lock, User, Phone, Ruler, Activity, ArrowRight, Eye, EyeOff, AlertCircle } from 'lucide-react';
 
 export default function Register() {
   const { API_URL, login } = useAuth();
